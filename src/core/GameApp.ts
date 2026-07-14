@@ -172,6 +172,7 @@ export class GameApp {
     if (!this.resultCommitted) {
       const high = this.save.commitRun(snapshot.score, snapshot.coins, snapshot.distance, this.session?.missionXp() ?? 0);
       this.resultCommitted = true;
+      window.embedAnalytics?.endRun("lose", snapshot.score);
       if (high) window.setTimeout(() => this.audio.cue("high"), 250);
     }
     const isHigh = snapshot.score >= this.save.data.highScore && snapshot.score > 0;
@@ -351,6 +352,7 @@ export class GameApp {
     this.accumulator = 0;
     this.previous = performance.now();
     this.setState("running");
+    window.embedAnalytics?.startRun("MetroDash", () => this.session?.score);
   }
 
   private handleAction(action: InputAction): void {
